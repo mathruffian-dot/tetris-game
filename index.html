@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>三師爸俄羅斯方塊</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="board-wrap" aria-label="俄羅斯方塊遊戲區">
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">Tetris mini game</p>
+            <h1>三師爸俄羅斯方塊</h1>
+          </div>
+          <button id="pauseBtn" class="icon-button" type="button" aria-label="暫停或繼續">⏸</button>
+        </div>
+
+        <div class="canvas-panel">
+          <canvas id="board" width="300" height="600" aria-label="遊戲棋盤"></canvas>
+          <div id="overlay" class="overlay is-hidden">
+            <p id="overlayTitle">暫停中</p>
+            <button id="overlayBtn" type="button">繼續</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="stats-grid" aria-label="分數資訊">
+          <div>
+            <span>分數</span>
+            <strong id="score">0</strong>
+          </div>
+          <div>
+            <span>消除行數</span>
+            <strong id="lines">0</strong>
+          </div>
+          <div>
+            <span>等級</span>
+            <strong id="level">1</strong>
+          </div>
+          <div>
+            <span>最高分</span>
+            <strong id="best">0</strong>
+          </div>
+        </div>
+
+        <div class="next-box">
+          <div class="panel-heading">
+            <h2>下一塊</h2>
+          </div>
+          <canvas id="next" width="120" height="120" aria-label="下一個方塊"></canvas>
+        </div>
+
+        <div class="controls-card">
+          <h2>操作</h2>
+          <dl>
+            <div><dt>← →</dt><dd>左右移動</dd></div>
+            <div><dt>↓</dt><dd>加速下降</dd></div>
+            <div><dt>↑ / 空白鍵</dt><dd>旋轉</dd></div>
+            <div><dt>P</dt><dd>暫停</dd></div>
+          </dl>
+        </div>
+
+        <div class="button-row">
+          <button id="restartBtn" type="button">重新開始</button>
+        </div>
+
+        <div class="touch-controls" aria-label="觸控操作">
+          <button type="button" data-action="left" aria-label="左移">←</button>
+          <button type="button" data-action="rotate" aria-label="旋轉">↻</button>
+          <button type="button" data-action="right" aria-label="右移">→</button>
+          <button type="button" data-action="drop" aria-label="下降">↓</button>
+        </div>
+      </aside>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
